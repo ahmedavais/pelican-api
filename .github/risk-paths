@@ -1,4 +1,4 @@
-# High-risk paths beyond karkhana's defaults: checks, secrets and config whose mistakes reach production quietly
+# High-risk paths beyond karkhana's defaults
 migrations/**
 scripts/catalog.ts
 package.json
