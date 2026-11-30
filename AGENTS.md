@@ -28,8 +28,14 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
   [karkhana](https://github.com/ahmedavais/karkhana), fails when a change adds code duplicated elsewhere in the repo,
   tests included. `.jscpd.json` lists the lock and generated files it skips.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every PR with the shared
-  workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). Comments only. The reviewer takes
-  this repo's checks and conventions from this file, so keep them current here.
+  workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding blocks
+  the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
+- Review by risk: the `risk-tier` job in `.github/workflows/ci.yml` labels each pull request `risk: low`, `medium` or
+  `high` from its changed files, with this project's own high-risk paths in `.github/risk-paths`; high gets an Opus
+  review and a security pass. `.github/workflows/body-check.yml` fails a pull request whose body lacks Testing, Risk
+  and How to revert sections. The ruleset requires the body check and every review thread resolved, so a finding
+  blocks the merge until it is fixed or resolved with a reason. All shared from
+  [karkhana](https://github.com/ahmedavais/karkhana)
 - Watch production: `.github/workflows/watch-production.yml`, with steps shared from
   [karkhana](https://github.com/ahmedavais/karkhana), runs the live checks in `sensors/live/production.test.ts` after
   every deploy, daily at 07:23 UTC and on demand. A failed run is the alarm (GitHub emails it): production is broken.
@@ -66,7 +72,7 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
 
 ## Conventions
 
-- Never commit on `main`. Make a branch named `<prefix>/<what>` with the commit's semantic prefix (`content/catalog-kimi-and-watercolor`), and open a PR when Ahmed says to. `main` is protected: it takes only PRs with `verify` and the duplication gate green, admins included.
+- Never commit on `main`. Make a branch named `<prefix>/<what>` with the commit's semantic prefix (`content/catalog-kimi-and-watercolor`), and open a PR when Ahmed says to. `main` is protected: it takes only PRs with `verify`, the duplication gate and the body check green and every review thread resolved, admins included.
 - Ask Ahmed before every commit and push. Merging to main deploys, so it is the deploy approval.
 - Never print or commit tokens or the Cloudflare account ID. Both live in the macOS Keychain.
 - Keep rate-limit enforcement details out of public text.
