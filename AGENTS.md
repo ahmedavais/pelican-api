@@ -28,8 +28,8 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
   [karkhana](https://github.com/ahmedavais/karkhana), fails when a change adds code duplicated elsewhere in the repo,
   tests included. `.jscpd.json` lists the lock and generated files it skips.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every PR with the shared
-  workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). Comments only. The reviewer takes
-  this repo's checks and conventions from this file, so keep them current here.
+  workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding blocks
+  the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
 - Review by risk: the `risk-tier` job in `.github/workflows/ci.yml` labels each pull request `risk: low`, `medium` or
   `high` from its changed files, with this project's own high-risk paths in `.github/risk-paths`; high gets an Opus
   review and a security pass. `.github/workflows/body-check.yml` fails a pull request whose body lacks Testing, Risk
