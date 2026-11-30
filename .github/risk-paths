@@ -1,0 +1,4 @@
+# High-risk paths beyond karkhana's defaults: checks and config whose mistakes reach production quietly
+migrations/**
+scripts/*.sql
+sensors/**
