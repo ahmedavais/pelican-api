@@ -36,6 +36,9 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
   and How to revert sections. The ruleset requires the body check and every review thread resolved, so a finding
   blocks the merge until it is fixed or resolved with a reason. All shared from
   [karkhana](https://github.com/ahmedavais/karkhana)
+- Fast checks: `npm run check:fast` runs the type checks and the unit tests in seconds. Ahmed's global Claude Code Stop
+  hook runs it when Claude stops on a branch that differs from main, and blocks the stop once with the failing output.
+  Run it before saying a change is done
 - Watch production: `.github/workflows/watch-production.yml`, with steps shared from
   [karkhana](https://github.com/ahmedavais/karkhana), runs the live checks in `sensors/live/production.test.ts` after
   every deploy, daily at 07:23 UTC and on demand. A failed run is the alarm (GitHub emails it): production is broken.

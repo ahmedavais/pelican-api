@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "check:fast": "npm run typecheck && npm test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts && tsc --noEmit -p sensors",
     "dev": "wrangler dev --test-scheduled",
     "backfill:local": "tsx scripts/backfill.ts .wrangler/backfill.sql && wrangler d1 execute pelican-api --local --file .wrangler/backfill.sql",
