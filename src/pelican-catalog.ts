@@ -1,6 +1,12 @@
 import type { Catalog } from "./domain";
 
 export const pelicanCatalog: Catalog = {
+  "https://simonwillison.net/2026/Dec/11/gpt-63-astra/": {
+    kind: "model_pelicans",
+    pelicans: [
+      { modelName: "GPT-6.3 Astra", vendor: "openai" },
+    ],
+  },
   "https://simonwillison.net/2026/Nov/23/glm-54/": {
     kind: "model_pelicans",
     pelicans: [
