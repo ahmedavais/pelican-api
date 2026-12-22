@@ -21,8 +21,8 @@ This file steers the review, so a pull request that adds to what it skips, loose
 
 ## Nits
 
-At most one nit per review, marked `Nit:`, and only when there's no finding. A nit never blocks a merge on its own:
-say in it that resolving it without a change is fine.
+At most one nit per review, and only when there's no finding. Put it in the summary comment, after the verdict, marked
+`Nit:`. Never post it inline: that opens a review thread, and an open thread blocks the merge.
 
 ## Before posting
 
