@@ -41,10 +41,9 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
   they merge themselves; don't add the label there, since it cancels the push's review and the cancelled run blocks the
   merge. On any other pull request a later push isn't reviewed: after pushing more than a trivial fix, or any change to
   a high-risk path (see Review by risk), remove the label if it's there and add it again, and wait for that review
-  before merging. Never merge one before a review has finished and posted its `Adversarial review:` summary. If you push
-  while the review is running or after it failed, the new commit shows the review as skipped and its checks look green.
-  A running review covers only the commit it started on, so wait for it only after a trivial push, and otherwise ask
-  again. After a failed one, always ask again.
+  before merging. Never merge one until a whole review job has finished and passed. Green checks don't show that: a
+  commit pushed during a review, or after a failed one, shows the review as skipped. A running review covers only the
+  commit it started on, so the rule above still decides whether to ask again. After a failed one, always ask again.
 - Fast checks: `npm run check:fast` runs the type checks and the full test suite, which is `verify` without the American
   English check. Ahmed's global Claude Code Stop hook runs it when Claude stops on a branch that differs from main, and
   blocks the stop once with the failing output. It is the quick check while working; `npm run verify` stays the check
