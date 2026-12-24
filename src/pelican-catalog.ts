@@ -1,6 +1,13 @@
 import type { Catalog } from "./domain";
 
 export const pelicanCatalog: Catalog = {
+  "https://simonwillison.net/2026/Dec/21/claude-5-6/": {
+    kind: "model_pelicans",
+    pelicans: [
+      { modelName: "Claude Sonnet 5.6", vendor: "anthropic" },
+      { modelName: "Claude Opus 5.6", vendor: "anthropic" },
+    ],
+  },
   "https://simonwillison.net/2026/Dec/11/gpt-63-astra/": {
     kind: "model_pelicans",
     pelicans: [
