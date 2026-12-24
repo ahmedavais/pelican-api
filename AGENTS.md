@@ -36,6 +36,12 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
   and How to revert sections. The ruleset requires the body check and every review thread resolved, so a finding
   blocks the merge until it is fixed or resolved with a reason. All shared from
   [karkhana](https://github.com/ahmedavais/karkhana)
+- When the review runs: on a pull request that isn't a draft, when it opens or becomes ready for review, and when the
+  `review-requested` label is added. Renovate's pull requests are also reviewed on every push and when reopened, because
+  they merge themselves; don't add the label there, since it cancels the push's review and the cancelled run blocks the
+  merge. On any other pull request a later push isn't reviewed: after pushing more than a trivial fix, or any change to
+  a high-risk path (see Review by risk), remove the label if it's there and add it again, and wait for that review
+  before merging.
 - Fast checks: `npm run check:fast` runs the type checks and the full test suite, which is `verify` without the American
   English check. Ahmed's global Claude Code Stop hook runs it when Claude stops on a branch that differs from main, and
   blocks the stop once with the failing output. It is the quick check while working; `npm run verify` stays the check
