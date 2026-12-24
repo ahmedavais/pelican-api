@@ -30,6 +30,8 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every PR with the shared
   workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding blocks
   the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
+  `REVIEW.md` tells the review what failure looks like here and how many nits to post; update it when a finding comes
+  back a second time.
 - Review by risk: the `risk-tier` job in `.github/workflows/ci.yml` labels each pull request `risk: low`, `medium` or
   `high` from its changed files, with this project's own high-risk paths in `.github/risk-paths`; high gets an Opus
   review and a security pass. `.github/workflows/body-check.yml` fails a pull request whose body lacks Testing, Risk
