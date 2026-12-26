@@ -86,9 +86,9 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
 
 ## Brand
 
-Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
-~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
-described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+Follow the design rules in `~/brand/DESIGN.md`, and write in the voice described in
+`~/Documents/Development/dynamicalchange/docs/brand.md`. `~/brand` is a link on Ahmed's Mac, so the Worker can't read it:
+copy the values you need from `~/brand/tokens/` into the project, and use that copy.
 
 The scoreboard in `ui/index.html` is an exception: it keeps the look it has. The project freezes on 2027-09-30, so don't restyle it.
 
