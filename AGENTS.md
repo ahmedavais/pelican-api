@@ -84,6 +84,14 @@ behavior, and don't re-decide a catalog rule without asking Ahmed.
 - `sensors/live/`: checks against the live API, run by `npm run watch-production` and `npm run watch-catalog`, never by `npm test`.
 - `test/`: one test file per module or route group. `test/fixtures/` holds a saved feed and mirror rows; never fetch live data in tests.
 
+## Brand
+
+Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
+~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
+described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+
+The scoreboard in `ui/index.html` is an exception: it keeps the look it has. The project freezes on 2027-09-30, so don't restyle it.
+
 ## Conventions
 
 - Never commit on `main`. Make a branch named `<prefix>/<what>` with the commit's semantic prefix (`content/catalog-kimi-and-watercolor`), and open a PR when Ahmed says to. `main` is protected: it takes only PRs with `verify`, the duplication gate and the body check green and every review thread resolved, admins included.
